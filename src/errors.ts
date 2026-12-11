@@ -12,10 +12,8 @@ export class PositronPlatformNotSupportedError extends Error {
 export class PositronStableNotAvailableError extends Error {
   constructor(platform: string) {
     super(
-      `No latest 'stable' Positron build is published for '${platform}' yet. ` +
-      `The first stable release including Windows/Linux desktop archives has not ` +
-      `been cut. Use channel 'daily', or pin an available 'version'. ` +
-      `See https://github.com/posit-dev/positron-test-electron/issues/2.`,
+      `No latest 'stable' Positron build was found on the CDN for '${platform}'. ` +
+      `Use channel 'daily', or pin an available 'version'.`,
     );
     this.name = 'PositronStableNotAvailableError';
   }
