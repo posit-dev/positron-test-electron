@@ -53,7 +53,7 @@ test('resolveBuild (latest) reads version/url/sha256 from releases.json', async 
 });
 
 test('resolveBuild (stable latest) throws a clear error when the CDN object is missing', async () => {
-  // Windows/Linux stable latest 403s until the first stable archive release (issue #2).
+  // The CDN answers 403 when a platform has no latest stable build published.
   await assert.rejects(
     () => resolveBuild(
       { channel: 'stable', platform: 'win32-x64' },

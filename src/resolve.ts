@@ -60,9 +60,8 @@ export async function resolveBuild(
   const url = `${baseUrlFor(channel, descriptor)}/releases.json`;
   const { status, body } = await deps.getJson(url);
   if (status !== 200) {
-    // Windows/Linux 'stable' latest isn't published until the first stable release
-    // from the new archive workflow is cut; the CDN object 404s/403s until then.
-    // (macOS 'stable' already resolves.) See issue #2.
+    // The CDN answers 403/404 when a platform has no latest 'stable' build
+    // published. Point the caller at 'daily' or a pinned version instead.
     if (channel === 'stable' && (status === 403 || status === 404)) {
       throw new PositronStableNotAvailableError(descriptor.platform);
     }
